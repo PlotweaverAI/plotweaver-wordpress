@@ -9,6 +9,8 @@ The official WordPress plugin for [PlotWeaver](https://www.plotweaver.app): let 
 
 <p align="center"><img src="https://raw.githubusercontent.com/PlotweaverAI/plotweaver-wordpress/main/.github/player.png" alt="The PlotWeaver player on a post" width="640"></p>
 
+Full guide and reference: **[www.plotweaver.app/docs/sdks/wordpress](https://www.plotweaver.app/docs/sdks/wordpress)**
+
 ## What it does
 
 - Adds a "Listen to this article" player above or below your posts, or wherever you put the `[plotweaver_player]` shortcode. It's the same player as in the PlotWeaver app: the voice's orb moves with the voice, and there's a seek bar across the whole article.
