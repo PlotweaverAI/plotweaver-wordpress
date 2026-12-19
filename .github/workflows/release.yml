@@ -1,0 +1,27 @@
+name: Release zip
+
+# On a version tag (v0.1.0), builds plotweaver.zip without the development files and attaches it to a GitHub release.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  zip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the tag matches the plugin version
+        run: |
+          v=$(grep -m1 "Version:" plotweaver.php | awk '{print $NF}')
+          test "v$v" = "${GITHUB_REF_NAME}" || { echo "Tag ${GITHUB_REF_NAME} does not match version $v"; exit 1; }
+      - name: Build
+        run: |
+          mkdir -p build/plotweaver
+          rsync -a --exclude-from=.distignore ./ build/plotweaver/
+          cd build && zip -qr ../plotweaver.zip plotweaver
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: plotweaver.zip

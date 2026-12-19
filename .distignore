@@ -1,0 +1,13 @@
+/.git
+/.github
+/tests
+/README.md
+/CHANGELOG.md
+/phpcs.xml.dist
+/.distignore
+/.gitattributes
+/.gitignore
+/composer.json
+/composer.lock
+/vendor
+/build

@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        php: ["7.4", "8.0", "8.3"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          tools: composer
+      - name: PHP syntax
+        run: find . -name '*.php' -not -path './vendor/*' -print0 | xargs -0 -n1 php -l
+      - name: WordPress coding standards
+        if: matrix.php == '8.3'
+        run: |
+          composer global config allow-plugins.dealerdirect/phpcodesniffer-composer-installer true
+          composer global require --no-interaction wp-coding-standards/wpcs:^3.1
+          ~/.composer/vendor/bin/phpcs || "$(composer global config bin-dir --absolute)"/phpcs
+
+  plugin-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the plugin as it ships (without development files)
+        run: mkdir -p build/plotweaver && rsync -a --exclude-from=.distignore ./ build/plotweaver/ && rm -rf build/plotweaver/build
+      - name: WordPress.org Plugin Check
+        uses: wordpress/plugin-check-action@v1
+        with:
+          build-dir: build/plotweaver
