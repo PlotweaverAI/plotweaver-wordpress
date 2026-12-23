@@ -50,7 +50,7 @@ class PlotWeaver_Admin {
 		?>
 		<p>
 			<label for="plotweaver-mode"><?php esc_html_e( 'Audio for this post', 'plotweaver' ); ?></label><br />
-			<select id="plotweaver-mode" name="plotweaver_mode" style="width:100%">
+			<select id="plotweaver-mode" name="plotweaver_mode" style="width:100%;max-width:100%;box-sizing:border-box">
 				<option value="" <?php selected( $mode, '' ); ?>>
 					<?php echo esc_html( $on_type ? __( 'On (site setting)', 'plotweaver' ) : __( 'Off (site setting)', 'plotweaver' ) ); ?>
 				</option>
@@ -60,7 +60,7 @@ class PlotWeaver_Admin {
 		</p>
 		<p>
 			<label for="plotweaver-language"><?php esc_html_e( 'Language of this post', 'plotweaver' ); ?></label><br />
-			<select id="plotweaver-language" name="plotweaver_language" style="width:100%">
+			<select id="plotweaver-language" name="plotweaver_language" style="width:100%;max-width:100%;box-sizing:border-box">
 				<option value="" <?php selected( $lang, '' ); ?>>
 					<?php
 					/* translators: %s: the site's default language */
@@ -80,7 +80,7 @@ class PlotWeaver_Admin {
 		$playlist = PlotWeaver_Audio::playlist( $post->ID );
 		if ( $playlist ) :
 			?>
-			<audio controls preload="none" src="<?php echo esc_url( $playlist['parts'][0]['src'] ); ?>" style="width:100%"></audio>
+			<audio controls preload="none" src="<?php echo esc_url( $playlist['parts'][0]['src'] ); ?>" style="width:100%;max-width:100%;box-sizing:border-box"></audio>
 			<?php if ( count( $playlist['parts'] ) > 1 ) : ?>
 				<p class="description">
 					<?php
