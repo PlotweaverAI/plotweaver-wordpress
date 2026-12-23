@@ -21,7 +21,7 @@ Full guide and reference: **[www.plotweaver.app/docs/sdks/wordpress](https://www
 
 ## Install
 
-Until it is listed on WordPress.org, download `plotweaver.zip` from the [latest release](https://github.com/PlotweaverAI/plotweaver-wordpress/releases). Then in WordPress, go to **Plugins > Add New > Upload Plugin**.
+In WordPress, go to **Plugins > Add New**, search for **PlotWeaver**, then install and activate it. You can also get it from its [WordPress.org page](https://wordpress.org/plugins/plotweaver/).
 
 1. Create an API key in the [PlotWeaver app](https://app.plotweaver.app) under **API Keys**.
 2. Open **Settings > PlotWeaver**, paste the key, and choose the language of your posts and a voice.
